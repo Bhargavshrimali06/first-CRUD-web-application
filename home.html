@@ -14,6 +14,21 @@
 
     </header>
 
+    <button id="openLogin" type="button">Login</button>
+
+<dialog id="loginDialog">
+    <h1>Login</h1>
+
+   <form action="loginBackend.php" method="post">
+     Enter username <input tyep="text" name="userName">
+     Enter Email <input type="text" name="Email">
+     Enter password <input type="text" name="password">
+    
+     <input type="submit" name="loginSubmit">
+   </form>
+
+  <button id="closeDialog" type="button">Cancel</button>
+</dialog>
     <script src="index.js"></script>
   </body>
 </html>
