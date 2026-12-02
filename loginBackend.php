@@ -2,9 +2,11 @@
 
 include 'db.php';
 
+session_start();
+
 if(isset($_POST['loginSubmit']))
     {
-        $userName = $_POST['userName'];
+       
         $Email = $_POST['Email'];
         $password = $_POST['password'];
 
@@ -18,7 +20,17 @@ if(isset($_POST['loginSubmit']))
 
         $result = $stmt->get_result();
         $row = $result->fetch_assoc();
-        var_dump($row);
+
+        if ($row == null || !password_verify($password, $hash_code = $row['password_hash']))
+            {
+                echo "Email or password invalid";
+            } else 
+            {
+                $_SESSION;
+                echo "succeful";
+            }
+
+
         
     }
 
